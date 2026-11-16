@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read recommendations from athletes, coaches and teams who have worked with Mental Ascend.">
+  <title>Testimonials | Mental Ascend</title>
+  <style>
+    :root {
+      --black: #07090a;
+      --black-soft: #101517;
+      --white: #f8f8f4;
+      --gold: #d9ad38;
+      --gold-light: #f0d06b;
+      --gold-dark: #9b7011;
+      --line: rgba(255, 255, 255, .15);
+      --max: 1180px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      padding-top: 94px;
+      background: var(--black);
+      color: var(--white);
+      font: 16px/1.7 Arial, Helvetica, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: #000
+    }
+
+    .nav {
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative
+    }
+
+    .brand-logo {
+      display: block;
+      width: clamp(148px, 18vw, 210px);
+      height: auto
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #e9e9e5;
+      font-size: 14px
+    }
+
+    .nav-links a:hover,
+    .nav-links .active {
+      color: var(--gold-light)
+    }
+
+    .nav-links .nav-cta {
+      padding: 11px 16px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    .language-switch img {
+      display: block;
+      width: 25px;
+      height: 17px;
+      object-fit: cover
+    }
+
+    .menu-button {
+      display: none;
+      width: 44px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--white)
+    }
+
+    .hero {
+      padding: 74px 0 62px;
+      background: radial-gradient(ellipse at 75% 20%, rgba(217, 173, 56, .19), transparent 55%)
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(40px, 6vw, 66px);
+      line-height: 1.08
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: #d4d8d6;
+      font-size: 18px
+    }
+
+    .reviews {
+      padding: 64px 0 82px;
+      background: linear-gradient(115deg, #c99a28, #e5ba4e);
+      color: var(--black-soft)
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+      padding: 30px;
+      border: 1px solid rgba(7, 9, 10, .22);
+      border-top: 4px solid var(--gold);
+      background: var(--white);
+      box-shadow: 0 12px 26px rgba(7, 9, 10, .14)
+    }
+
+    .stars {
+      margin-bottom: 14px;
+      color: var(--gold-dark);
+      letter-spacing: .08em
+    }
+
+    blockquote {
+      margin: 0 0 26px;
+      color: #354246;
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.6
+    }
+
+    .review-author {
+      margin-top: auto;
+      color: #465459;
+      font-size: 14px
+    }
+
+    .review-author strong {
+      display: block;
+      color: var(--black-soft);
+      font-size: 16px
+    }
+
+    .contact-cta {
+      padding: 58px 0;
+      text-align: center
+    }
+
+    .contact-cta h2 {
+      margin: 0 0 20px;
+      font-size: clamp(24px, 4vw, 36px)
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 800
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      color: #c5cac8;
+      font-size: 13px
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    @media(max-width:1020px) {
+      .menu-button {
+        display: block;
+        cursor: pointer
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0;
+        border: 1px solid var(--line);
+        background: rgba(7, 9, 10, .98);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: .2s
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none
+      }
+
+      .nav-links a {
+        padding: 12px 18px
+      }
+
+      .nav-links .nav-cta {
+        order: 1
+      }
+
+      .language-switch {
+        order: 2
+      }
+    }
+
+    @media(max-width:650px) {
+      .container {
+        width: min(var(--max), calc(100% - 32px))
+      }
+
+      .nav {
+        min-height: 82px
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr
+      }
+
+      .review-card {
+        min-height: 0;
+        padding: 24px
+      }
+
+      .footer-row {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" aria-label="Mental Ascend home"><img class="brand-logo"
+          src="../pics/Logo%20vertical.jpeg" alt="Mental Ascend"></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About us</a>
+        <a class="active" href="recommendations.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+        <a class="language-switch" href="../ajanlasok.html" aria-label="Switch to Hungarian" title="Magyar"><img
+            src="../pics/Magyar%20z%C3%A1szl%C3%B3.png" alt="Hungarian"></a>
+        <a class="nav-cta" href="contact.html">Free consultation</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Testimonials</div>
+        <h1>What they say about us...</h1>
+        <p>Read how athletes, coaches and teams experienced working with us.</p>
+      </div>
+    </section>
+
+    <section class="reviews" aria-label="Testimonials">
+      <div class="container review-grid">
+        <article class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“As a footballer, mental balance is important. From the very beginning, our work together gave
+            me such emotional and mental calm that I was able to take my focus to an even higher level.”</blockquote>
+          <div class="review-author"><strong>Bendegúz</strong>U21 national team footballer</div>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“My goal was to improve myself and, as a result, improve my performance. In fact, the things I
+            came to realize about myself had been within me for a long time, just buried deep. My performance has
+            improved a lot, and so has my attitude. I recommend this work to teenagers who play sports, because it can
+            bring so much to both their sport and their lives.”</blockquote>
+          <div class="review-author"><strong>V. Benedek</strong>U20 Handball Player</div>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“We had never taken part in team coaching before, and for many of us this was our first time —
+            but it was a thoroughly positive experience. <strong>It was great that you came during the summer, at the
+              beginning of our preparation period, because you helped us get to know one another better. This would
+              certainly have taken much longer without team coaching. We had to get to know one another off the court
+              as well as on it.</strong> The sessions were fun and playful, which we really enjoyed. They also helped
+            us clarify our team rules: although they had existed informally, we agreed on them together.”</blockquote>
+          <div class="review-author"><strong>Noémi</strong>Team captain · MTK Budapest Women's Handball team</div>
+        </article>
+        <article class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>“As a tennis coach, I know how to help others achieve their goals, but this time I needed an
+            outside perspective. The questions always helped my thoughts flow, so I could understand myself better and
+            focus on what really mattered. The approach was precise and well prepared, and communication was clear.
+            I'm glad we worked together and would gladly recommend it.”</blockquote>
+          <div class="review-author"><strong>Bence</strong>Tennis instructor</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-cta">
+      <div class="container">
+        <h2>Have questions about working with us?</h2>
+        <a class="button" href="contact.html">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row"><span>© 2026 Mental Ascend. All rights reserved.</span><a
+        href="contact.html">Contact</a></div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      navLinks.classList.toggle('is-open', !isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('is-open');
+    }));
+  </script>
+</body>
+
+</html>
